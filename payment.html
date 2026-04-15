@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Paketler | BlueTech</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+.pay{
+  opacity:0;
+  transform:translateY(30px);
+  transition:0.6s;
+}
+
+.pay.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.price{
+  font-size:20px;
+  color:#2563eb;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html">Ana Sayfa</a>
+<a href="services.html">Hizmetler</a>
+<a href="about.html">Hakkımızda</a>
+<a href="blog.html">Blog</a>
+<a href="references.html">Referanslar</a>
+<a href="contact.html">İletişim</a>
+</nav>
+
+<section class="section">
+
+<h1 class="pay">Paketler</h1>
+
+<div class="grid">
+
+  <div class="card pay">
+    <h3>Basic</h3>
+    <p>Temel web + sistem kurulumu</p>
+    <div class="price">₺1.000 - ₺3.000</div>
+    <button>Satın Al</button>
+  </div>
+
+  <div class="card pay">
+    <h3>Pro</h3>
+    <p>Gelişmiş web + bot sistemleri</p>
+    <div class="price">₺3.000 - ₺10.000</div>
+    <button>Satın Al</button>
+  </div>
+
+  <div class="card pay">
+    <h3>VIP</h3>
+    <p>Full özel yazılım + panel</p>
+    <div class="price">₺10.000+</div>
+    <button>Satın Al</button>
+  </div>
+
+</div>
+
+</section>
+
+<script>
+const items=document.querySelectorAll(".pay");
+
+function show(){
+  items.forEach(i=>{
+    if(i.getBoundingClientRect().top < window.innerHeight-100){
+      i.classList.add("show");
+    }
+  });
+}
+
+window.addEventListener("scroll",show);
+show();
+</script>
+
+</body>
+</html>
